@@ -2,9 +2,8 @@
 # half bath addition, raised roof
 # vent, rent too damn high
 library(haven)
-library(httr)
 
-tf <- tempfile()
+tf_zip <- tempfile()
 
 this_url <-
 	paste0(
@@ -12,9 +11,11 @@ this_url <-
 		"2023/AHS%202023%20National%20PUF%20v1.1%20Flat%20SAS.zip"
 	)
 
-GET( this_url , write_disk( tf ) , progress() )
+download.file( this_url , tf_zip , mode = 'wb' )
 
-ahs_tbl <- read_sas( tf )
+tf_sas7bdat <- unzip( tf_zip , exdir = tempdir() )
+
+ahs_tbl <- read_sas( tf_sas7bdat )
 
 ahs_df <- data.frame( ahs_tbl )
 
